@@ -1,75 +1,99 @@
-# React + TypeScript + Vite
+# 🐱 Cat World
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### A little world full of cats, colors, and personality!
 
-Currently, two official plugins are available:
+Cat World is a cute and interactive cat website built with **React, TypeScript, and Material UI**. Explore different cat breeds, discover adorable cat images, save your favorite cats, and take a personality quiz to find out which cat matches your personality!
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<p align="center"> <img src="[https://img.shields.io/badge/React-2026-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-2026-61DAFB?style=for-the-badge&logo=react&logoColor=black)" /> <img src="[https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)" /> <img src="[https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)" /> <img src="[https://img.shields.io/badge/MUI-007FFF?style=for-the-badge&logo=mui&logoColor=white](https://img.shields.io/badge/MUI-007FFF?style=for-the-badge&logo=mui&logoColor=white)" /> </p>
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
 
-## Expanding the ESLint configuration
+- 🏠 **Home Page** – Discover the world of cats with a welcoming and interactive homepage.
+- 🐾 **Cat Breeds** – Explore different cat breeds and learn more about their characteristics.
+- 🔍 **Search & Filter** – Find your favorite breeds easily.
+- 🖼️ **Cat Gallery** – Browse a collection of adorable cat images with progressive loading.
+- ❤️ **Favorites** – Save your favorite cats and keep them stored using local storage.
+- 🧩 **Cat Personality Quiz** – Answer fun questions and discover which cat personality matches you.
+- 🌙 **Dark & Light Mode** – Switch between beautiful light and dark themes.
+- 📱 **Responsive Design** – Enjoy the experience across desktop, tablet, and mobile devices.
+- 🎨 **Animations** – Smooth transitions and playful visual interactions.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Technology     | Purpose                        |
+| -------------- | ------------------------------ |
+| React          | UI development                 |
+| TypeScript     | Type safety                    |
+| Vite           | Development and build tool     |
+| Material UI    | UI components                  |
+| Emotion        | Styling                        |
+| React Router   | Client-side routing            |
+| TanStack Query | Server state and data fetching |
+| Zustand        | Global state management        |
+| Motion         | Animations                     |
+| Axios          | API requests                   |
+| TheCatAPI      | Cat breeds and images          |
+| Cat Fact API   | Random cat facts               |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📂 Project Structure
 
 ```
+src/
+├── components/
+├── features/
+│   ├── breeds/
+│   ├── gallery/
+│   ├── quiz/
+│   └── favorites/
+├── layouts/
+├── pages/
+├── stores/
+├── hooks/
+├── services/
+└── theme/
+```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## 🚀 Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Clone the repository
 
 ```
+git clone https://github.com/kianaaz81/cat-world.git
+```
+
+### 2. Navigate to the project directory
+
+```
+cd cat-world
+```
+
+### 3. Install dependencies
+
+```
+yarn install
+```
+
+### 4. Start the development server
+
+```
+yarn dev
+```
+
+Open the local URL provided by Vite in your browser.
+
+## 🌐 APIs
+
+- [TheCatAPI](https://thecatapi.com/) – Cat breeds and images.
+- [Cat Fact Ninja](https://catfact.ninja/) – Random cat facts.
+
+## 🎯 Project Goals
+
+Cat World was created as a portfolio project to practice and demonstrate modern frontend development concepts, including reusable components, API integration, state management, responsive UI, and interactive user experiences.
+
+---
+
+<p align="center"> Made with ❤️ and lots of 🐾 </p>
+
+<p align="center"> <b>Cat World — Where every cat has a story!</b> </p>
