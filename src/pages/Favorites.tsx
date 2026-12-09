@@ -2,7 +2,6 @@
 import {
   Box,
   Container,
-  Grid,
   Stack,
   Typography,
 } from "@mui/material";
@@ -17,7 +16,7 @@ const FavoritesPage = () => {
   const favorites = useFavoriteStore((state) => state.favorites);
 
   return (
-    <Box sx={{ pb: 8, overflow: "hidden" }}>
+    <Box sx={{ pb: 8 }}>
       <Container maxWidth="lg">
         <Stack spacing={4} sx={{ py: 3 }}>
 
@@ -26,8 +25,8 @@ const FavoritesPage = () => {
             sx={{
               mt: { xs: 2, md: 3 },
               mb: 2,
-              px: { xs: 3, md: 7 },
-              py: { xs: 5, md: 6 },
+              px: { xs: 3, sm: 4, md: 7 },
+              py: { xs: 4, md: 6 },
               borderRadius: { xs: 5, md: 7 },
               position: "relative",
               overflow: "hidden",
@@ -36,6 +35,7 @@ const FavoritesPage = () => {
               minHeight: { xs: 260, md: 300 },
               display: "flex",
               alignItems: "center",
+              boxSizing: "border-box",
             }}
           >
             {/* Decorative circles */}
@@ -48,6 +48,7 @@ const FavoritesPage = () => {
                 bgcolor: "#FFFFFF50",
                 top: -90,
                 right: "20%",
+                pointerEvents: "none",
               }}
             />
 
@@ -60,20 +61,30 @@ const FavoritesPage = () => {
                 bgcolor: "#FFFFFF40",
                 bottom: -65,
                 left: "35%",
+                pointerEvents: "none",
               }}
             />
 
+            {/* Main content */}
             <Stack
               direction="row"
               sx={{
                 width: "100%",
                 position: "relative",
                 zIndex: 1,
-                justifyContent:"space-between",
-                alignItems:"center"
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: { xs: 1, sm: 3, md: 4 },
               }}
             >
-              <Box sx={{ maxWidth: 550 }}>
+              {/* Text content */}
+              <Box
+                sx={{
+                  flex: "1 1 auto",
+                  minWidth: 0,
+                  maxWidth: 550,
+                }}
+              >
                 {/* Small label */}
                 <Box
                   sx={{
@@ -96,17 +107,26 @@ const FavoritesPage = () => {
 
                 {/* Title */}
                 <Typography
+                  component="h1"
                   sx={{
-                    fontSize: { xs: "2.3rem", md: "3.5rem" },
+                    fontSize: {
+                      xs: "2rem",
+                      sm: "2.7rem",
+                      md: "3.5rem",
+                    },
                     fontWeight: 900,
                     color: "#55443D",
                     lineHeight: 1.2,
+                    letterSpacing: "-1px",
+                    overflowWrap: "normal",
+                    wordBreak: "normal",
+                    whiteSpace: "normal",
                   }}
                 >
                   My Favorite{" "}
                   <Box
                     component="span"
-                    sx={{ color: "#D889A8" }}
+                    sx={{ color: "#D889A8", whiteSpace: "nowrap" }}
                   >
                     Cats
                   </Box>
@@ -117,9 +137,15 @@ const FavoritesPage = () => {
                   sx={{
                     mt: 2,
                     color: "#806B70",
-                    fontSize: { xs: "0.9rem", md: "1.05rem" },
+                    fontSize: {
+                      xs: "0.85rem",
+                      sm: "0.95rem",
+                      md: "1.05rem",
+                    },
                     lineHeight: 1.9,
                     maxWidth: 420,
+                    overflowWrap: "normal",
+                    wordBreak: "normal",
                   }}
                 >
                   All your favorite furry friends, saved in one
@@ -144,8 +170,11 @@ const FavoritesPage = () => {
               {/* Floating heart */}
               <Box
                 sx={{
-                  display: { xs: "none", sm: "block" },
-                  fontSize: { sm: 100, md: 145 },
+                  flex: "0 0 auto",
+                  display: { xs: "none", sm: "flex" },
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: { sm: 85, md: 125 },
                   lineHeight: 1,
                   filter: "drop-shadow(0 15px 12px #A8798040)",
                   animation: "heartFloat 3s ease-in-out infinite",
@@ -171,6 +200,7 @@ const FavoritesPage = () => {
                 right: 35,
                 fontSize: 25,
                 animation: "sparkle 3s ease-in-out infinite",
+                pointerEvents: "none",
                 "@keyframes sparkle": {
                   "0%, 100%": {
                     transform: "scale(1) rotate(0deg)",
@@ -215,18 +245,26 @@ const FavoritesPage = () => {
                 </Typography>
               </Box>
 
-              {/* Favorites Grid */}
-              <Grid container spacing={3}>
-                {favorites.map((cat) => (
-                  <Grid
-                    key={cat.id}
-                    size={{ xs: 12, sm: 6, md: 4 }}
-                    sx={{ minWidth: 0 }}
-                  >
-                    <CatImageCard cat={cat} />
-                  </Grid>
-                ))}
-              </Grid>
+        {/* FAVORITES GRID */}
+<Box
+  sx={{
+    display: "grid",
+    gridTemplateColumns: {
+      xs: "repeat(2, minmax(0, 1fr))",
+      sm: "repeat(3, minmax(0, 1fr))",
+      md: "repeat(3, minmax(0, 1fr))",
+      lg: "repeat(4, minmax(0, 1fr))",
+    },
+    gap: { xs: 2, sm: 2.5, md: 3 },
+    alignItems: "start",
+  }}
+>
+  {favorites.map((cat) => (
+    <Box key={cat.id} sx={{ minWidth: 0 }}>
+      <CatImageCard cat={cat} />
+    </Box>
+  ))}
+</Box>
             </>
           )}
         </Stack>

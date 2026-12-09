@@ -7,7 +7,6 @@ import {
   Button,
   Chip,
   Container,
-  Grid,
   IconButton,
   InputAdornment,
   Stack,
@@ -78,7 +77,7 @@ const GalleryPage = () => {
   };
 
   return (
-    <Box sx={{ pb: 8, overflow: "hidden" }}>
+    <Box sx={{ pb: 8 }}>
       <Container maxWidth="lg">
 
         {/* HERO */}
@@ -241,116 +240,134 @@ const GalleryPage = () => {
         </Box>
 
         {/* SEARCH AND FILTERS */}
-        <motion.div {...sectionAnimation}>
-          <Box sx={{ mb: 5 }}>
-            <Typography
-              sx={{
-                fontSize: { xs: "1.5rem", md: "1.9rem" },
-                fontWeight: 900,
-                color: "text.primary",
-                mb: 1,
-              }}
-            >
-              Explore the cuteness
-            </Typography>
 
-            <Typography color="text.secondary" sx={{ mb: 3 }}>
-              Search through our little collection of furry friends.
-            </Typography>
+{/* SEARCH AND FILTERS */}
+<motion.div {...sectionAnimation}>
+  <Box id="gallery-list" sx={{ mb: 5 }}>
+    <Stack
+      direction={{ xs: "column", sm: "row" }}
+      spacing={2}
+      sx={{
+        mb: 3,
+        justifyContent: "space-between",
+        alignItems: { xs: "flex-start", sm: "center" },
+      }}
+    >
+      <Box>
+        <Typography
+          sx={{
+            fontWeight: 900,
+            fontSize: { xs: "1.7rem", md: "2.2rem" },
+            mb: 1,
+          }}
+        >
+          Explore the cuteness 🐾
+        </Typography>
 
-            <Box
-              sx={{
-                maxWidth: 650,
-                p: 0.8,
-                borderRadius: 4,
-                bgcolor: "background.paper",
-                border: "1px solid",
-                borderColor: "divider",
-                boxShadow: "0 8px 28px rgba(100,70,80,0.07)",
-              }}
-            >
-              <TextField
-                fullWidth
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search by cat breed..."
-                variant="outlined"
-                slotProps={{
-                  input: {
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <SearchRoundedIcon
-                          sx={{ color: "#C47F9B", fontSize: 25 }}
-                        />
-                      </InputAdornment>
-                    ),
-                    endAdornment: search && (
-                      <InputAdornment position="end">
-                        <IconButton
-                          size="small"
-                          aria-label="Clear search"
-                          onClick={() => setSearch("")}
-                        >
-                          <CloseRoundedIcon />
-                        </IconButton>
-                      </InputAdornment>
-                    ),
-                  },
-                }}
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: 3,
-                    "& fieldset": { border: "none" },
-                  },
-                  "& input": {
-                    py: 1.8,
-                    fontWeight: 600,
-                  },
-                }}
+        <Typography color="text.secondary">
+          Search through our little collection of furry friends.
+        </Typography>
+      </Box>
+
+      <Chip
+        icon={<PetsRoundedIcon />}
+        label={`${filteredCats.length} adorable cats`}
+        sx={{
+          bgcolor: "secondary.light",
+          fontWeight: 700,
+          px: 1,
+        }}
+      />
+    </Stack>
+
+    <TextField
+      fullWidth
+      value={search}
+      onChange={(event) => setSearch(event.target.value)}
+      placeholder="Find your purrfect cat..."
+      variant="outlined"
+      slotProps={{
+        input: {
+          startAdornment: (
+            <InputAdornment position="start">
+              <SearchRoundedIcon
+                sx={{ color: "#C47F9B", fontSize: 26 }}
               />
-            </Box>
+            </InputAdornment>
+          ),
+          endAdornment: search && (
+            <InputAdornment position="end">
+              <IconButton
+                size="small"
+                aria-label="Clear search"
+                onClick={() => setSearch("")}
+              >
+                <CloseRoundedIcon />
+              </IconButton>
+            </InputAdornment>
+          ),
+        },
+      }}
+      sx={{
+        "& .MuiOutlinedInput-root": {
+          borderRadius: "18px",
+          height: 60,
+          fontWeight: 600,
+          "& fieldset": {
+            border: "none",
+          },
+          "&:hover fieldset": {
+            border: "none",
+          },
+          "&.Mui-focused fieldset": {
+            border: "2px solid #E9B5C9",
+          },
+        },
+        "& input::placeholder": {
+          color: "#B49AA5",
+          opacity: 1,
+        },
+      }}
+    />
 
-            {/* FILTER CHIPS */}
-           {/* FILTER CHIPS */}
-<Stack
-  direction="row"
-  spacing={1}
-  useFlexGap
-  sx={{ mt: 2.5 , flexWrap:"wrap" }}
->
-  <Chip
-    label="All Cats 🐾"
-    clickable
-    onClick={() => setActiveFilter("all")}
-    color={activeFilter === "all" ? "primary" : "default"}
-    variant={activeFilter === "all" ? "filled" : "outlined"}
-    size="small"
-    sx={{ fontWeight: 700, borderRadius: 2 }}
-  />
+    {/* FILTER CHIPS */}
+    <Stack
+      direction="row"
+      spacing={1}
+      useFlexGap
+      sx={{ mt: 2.5, flexWrap: "wrap" }}
+    >
+      <Chip
+        label="All Cats 🐾"
+        clickable
+        onClick={() => setActiveFilter("all")}
+        color={activeFilter === "all" ? "primary" : "default"}
+        variant={activeFilter === "all" ? "filled" : "outlined"}
+        sx={{ fontWeight: 700, borderRadius: 2 }}
+      />
 
-  <Chip
-    icon={<FavoriteRoundedIcon />}
-    label="Favorites"
-    clickable
-    onClick={() => setActiveFilter("favorites")}
-    color={activeFilter === "favorites" ? "primary" : "default"}
-    variant={activeFilter === "favorites" ? "filled" : "outlined"}
-    size="small"
-    sx={{ fontWeight: 700, borderRadius: 2 }}
-  />
+      <Chip
+        icon={<FavoriteRoundedIcon />}
+        label="Favorites"
+        clickable
+        onClick={() => setActiveFilter("favorites")}
+        color={activeFilter === "favorites" ? "primary" : "default"}
+        variant={activeFilter === "favorites" ? "filled" : "outlined"}
+        sx={{ fontWeight: 700, borderRadius: 2 }}
+      />
 
-  <Chip
-    label="With Breed Info"
-    clickable
-    onClick={() => setActiveFilter("breeds")}
-    color={activeFilter === "breeds" ? "primary" : "default"}
-    variant={activeFilter === "breeds" ? "filled" : "outlined"}
-    size="small"
-    sx={{ fontWeight: 700, borderRadius: 2 }}
-  />
-</Stack>
-          </Box>
-        </motion.div>
+      <Chip
+        label="With Breed Info"
+        clickable
+        onClick={() => setActiveFilter("breeds")}
+        color={activeFilter === "breeds" ? "primary" : "default"}
+        variant={activeFilter === "breeds" ? "filled" : "outlined"}
+        sx={{ fontWeight: 700, borderRadius: 2 }}
+      />
+    </Stack>
+  </Box>
+</motion.div>
+
 
         {/* RESULTS COUNT */}
         {!isPending && !isError && (
@@ -377,13 +394,26 @@ const GalleryPage = () => {
 
         {/* LOADING */}
         {isPending && (
-          <Grid container spacing={3}>
+          <Box
+            sx={{
+              columnCount: { xs: 1, sm: 2, md: 3 },
+              columnGap: "16px",
+            }}
+          >
             {Array.from({ length: 6 }).map((_, index) => (
-              <Grid key={index} size={{ xs: 12, sm: 6, md: 4 }}>
-                <CatCardSkeleton />
-              </Grid>
+              <Box
+                key={index}
+                sx={{
+                  display: "inline-block",
+                  width: "100%",
+                  mb: "16px",
+                  breakInside: "avoid",
+                }}
+              >
+                <CatCardSkeleton index={index} />
+              </Box>
             ))}
-          </Grid>
+          </Box>
         )}
 
         {/* ERROR */}
@@ -397,44 +427,58 @@ const GalleryPage = () => {
   <>
     {filteredCats.length > 0 ? (
       <Box
-        sx={{
-          columnCount: {
-            xs: 1,
-            sm: 2,
-            md: 3,
-          },
-          columnGap: { xs: 2, sm: 3 },
-          width: "100%",
-        }}
+      sx={
+        activeFilter === "favorites"
+          ? {
+              display: "grid",
+              gridTemplateColumns: {
+                xs: "repeat(2, minmax(0, 1fr))",
+                sm: "repeat(3, minmax(0, 1fr))",
+                md: "repeat(3, minmax(0, 1fr))",
+              },
+              gap: { xs: 2, sm: 2.5, md: 3 },
+              alignItems: "start",
+            }
+          : {
+              columnCount: {
+                xs: 1,
+                sm: 2,
+                md: 3,
+              },
+              columnGap: "16px",
+              width: "100%",
+            }
+      }
       >
         {filteredCats.map((cat, index) => (
-          <motion.div
-            key={cat.id}
-            initial={
-              shouldReduceMotion
-                ? false
-                : { opacity: 0, y: 30 }
-            }
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{
-              duration: 0.45,
-              delay: (index % 6) * 0.06,
-            }}
-            style={{
-              display: "inline-block",
-              width: "100%",
-              marginBottom: "24px",
-              breakInside: "avoid",
-              verticalAlign: "top",
-            }}
-          >
-            <CatImageCard cat={cat} />
-          </motion.div>
+         <motion.div
+         key={cat.id}
+         initial={
+           shouldReduceMotion ? false : { opacity: 0, y: 30 }
+         }
+         whileInView={{ opacity: 1, y: 0 }}
+         viewport={{ once: true, amount: 0.1 }}
+         transition={{
+           duration: 0.45,
+           delay: (index % 6) * 0.06,
+         }}
+         style={
+           activeFilter === "favorites"
+             ? { minWidth: 0, height: "100%" }
+             : {
+                 display: "inline-block",
+                 width: "100%",
+                 marginBottom: "16px",
+                 breakInside: "avoid",
+                 verticalAlign: "top",
+               }
+         }
+       >
+         <CatImageCard cat={cat} />
+       </motion.div>
         ))}
       </Box>
     ) : (
-      // همان Empty State قبلی
       <Box
         sx={{
           textAlign: "center",

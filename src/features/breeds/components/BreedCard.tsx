@@ -10,8 +10,6 @@ import {
 } from "@mui/material";
 
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
-import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
-
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { getBreedVisual } from "../data/breedVisuals";
@@ -155,24 +153,6 @@ const BreedCard = ({ breed }: Props) => {
           >
             🐾
           </Box>
-
-          <Chip
-            icon={<FavoriteRoundedIcon />}
-            label="Lovely cat"
-            size="small"
-            sx={{
-              position: "absolute",
-              top: 15,
-              left: 15,
-              bgcolor: "#FFFFFFD9",
-              color: "#B87591",
-              fontWeight: 700,
-              "& .MuiChip-icon": {
-                color: "#D58AA8",
-                fontSize: 16,
-              },
-            }}
-          />
         </Box>
 
         {/* BREED INFORMATION */}

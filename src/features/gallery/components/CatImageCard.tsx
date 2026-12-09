@@ -1,19 +1,9 @@
-
 import { useState } from "react";
 
-import {
-  Card,
-  CardContent,
-  IconButton,
-  Typography,
-  Box,
-  Chip,
-} from "@mui/material";
+import { IconButton, Typography, Box, Chip } from "@mui/material";
 
 import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
 import FavoriteBorderRoundedIcon from "@mui/icons-material/FavoriteBorderRounded";
-
-import { motion, useReducedMotion } from "motion/react";
 
 import { useFavoriteStore } from "../../../stores/favorites";
 import type { CatImage } from "../type/catImage";
@@ -23,164 +13,134 @@ interface Props {
 }
 
 const CatImageCard = ({ cat }: Props) => {
-  const shouldReduceMotion = useReducedMotion();
   const [imageError, setImageError] = useState(false);
 
-  const isFavorite = useFavoriteStore((state) =>
-    state.isFavorite(cat.id)
-  );
-
-  const toggleFavorite = useFavoriteStore(
-    (state) => state.toggleFavorite
-  );
+  const isFavorite = useFavoriteStore((state) => state.isFavorite(cat.id));
+  const toggleFavorite = useFavoriteStore((state) => state.toggleFavorite);
 
   const breedName = cat.breeds?.[0]?.name;
-  const imageHeight = [210, 270, 230, 300, 245, 285][
-    cat.id.split("").reduce((sum, char) => sum + char.charCodeAt(0), 0) % 6
-  ];
+  const aspectRatio =
+    cat.width > 0 && cat.height > 0 ? `${cat.width} / ${cat.height}` : "3 / 4";
+
   return (
-    <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      whileHover={shouldReduceMotion ? {} : { y: -8 }}
-      transition={{ duration: 0.35, ease: "easeOut" }}
-      style={{ height: "100%" }}
-    >
-      <Card
+    <Box>
+      <Box
         sx={{
-          height: "100%",
-          borderRadius: 5,
-          overflow: "hidden",
           position: "relative",
-          bgcolor: "background.paper",
-          border: "1px solid",
-          borderColor: "divider",
-          boxShadow: "0 6px 24px rgba(100,70,80,0.07)",
-          transition: "box-shadow 0.3s ease",
+          borderRadius: "16px",
+          overflow: "hidden",
+          lineHeight: 0,
+          bgcolor: "action.hover",
+          boxShadow: "0 0 0 1px rgba(90, 50, 60, 0.08)",
+          transition: "box-shadow 0.25s ease",
           "&:hover": {
-            boxShadow: "0 16px 35px rgba(100,70,80,0.15)",
+            boxShadow: "0 10px 24px rgba(90, 50, 60, 0.16)",
+          },
+          "&:hover img": {
+            transform: "scale(1.04)",
+          },
+          "&:hover .pin-chip": {
+            opacity: 1,
+            transform: "translateY(0)",
           },
         }}
       >
-        {/* IMAGE */}
-        <Box
-          sx={{
-            height: imageHeight,
-            position: "relative",
-            overflow: "hidden",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background:
-              "linear-gradient(135deg, #FFF0E9, #FCE4EC, #EEE7FF)",
-          }}
-        >
-          {!imageError ? (
-            <Box
-              component="img"
-              src={cat.url}
-              alt={breedName ?? "Cute cat"}
-              loading="lazy"
-              onError={() => setImageError(true)}
-              sx={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                transition: "transform 0.5s ease",
-                "&:hover": {
-                  transform: "scale(1.07)",
-                },
-              }}
-            />
-          ) : (
-            <Typography sx={{ fontSize: 95 }}>🐱</Typography>
-          )}
-
-          {/* IMAGE DECORATION */}
+        {!imageError ? (
+          <Box
+            component="img"
+            src={cat.url}
+            alt={breedName ?? "Cute cat"}
+            loading="lazy"
+            onError={() => setImageError(true)}
+            sx={{
+              display: "block",
+              width: "100%",
+              height: "auto",
+              aspectRatio,
+              objectFit: "cover",
+              transition: "transform 0.45s ease",
+            }}
+          />
+        ) : (
           <Box
             sx={{
-              position: "absolute",
-              top: 14,
-              left: 14,
-              pointerEvents: "none",
+              aspectRatio,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background: "linear-gradient(135deg, #FFF0E9, #FCE4EC, #EEE7FF)",
             }}
           >
-            <Chip
-              label="Cuteness overload ✨"
-              size="small"
-              sx={{
-                bgcolor: "rgba(255,255,255,0.88)",
-                color: "#A66D86",
-                fontWeight: 700,
-                backdropFilter: "blur(8px)",
-              }}
-            />
+            <Typography sx={{ fontSize: 72, lineHeight: 1 }}>🐱</Typography>
           </Box>
+        )}
 
-          {/* FAVORITE */}
-          <IconButton
-            onClick={() => toggleFavorite(cat)}
-            aria-label={
-              isFavorite ? "Remove from favorites" : "Add to favorites"
-            }
-            sx={{
-              position: "absolute",
-              top: 12,
-              right: 12,
-              bgcolor: "rgba(255,255,255,0.9)",
-              boxShadow: "0 3px 12px rgba(0,0,0,0.08)",
-              "&:hover": {
-                bgcolor: "#fff",
-                transform: "scale(1.1)",
-              },
-              transition: "transform 0.2s ease",
-            }}
-          >
-            {isFavorite ? (
-              <FavoriteRoundedIcon sx={{ color: "#E77FA5" }} />
-            ) : (
-              <FavoriteBorderRoundedIcon sx={{ color: "#A66D86" }} />
-            )}
-          </IconButton>
+        <Chip
+          className="pin-chip"
+          label="Cuteness overload ✨"
+          size="small"
+          sx={{
+            position: "absolute",
+            top: 12,
+            left: 12,
+            maxWidth: "calc(100% - 68px)",
+            opacity: { xs: 1, md: 0 },
+            transform: { md: "translateY(-4px)" },
+            transition: "opacity 0.2s ease, transform 0.2s ease",
+            bgcolor: "rgba(255,255,255,0.92)",
+            color: "#A66D86",
+            fontWeight: 700,
+            backdropFilter: "blur(8px)",
+            pointerEvents: "none",
+            "& .MuiChip-label": {
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+            },
+          }}
+        />
 
-          <Typography
-            sx={{
-              position: "absolute",
-              bottom: 10,
-              right: 14,
-              fontSize: 22,
-              pointerEvents: "none",
-              filter: "drop-shadow(0 2px 3px #00000030)",
-            }}
-          >
-            🐾
-          </Typography>
-        </Box>
+        <IconButton
+          onClick={() => toggleFavorite(cat)}
+          aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+          sx={{
+            position: "absolute",
+            top: 10,
+            right: 10,
+            bgcolor: "rgba(255,255,255,0.92)",
+            boxShadow: "0 2px 8px rgba(0,0,0,0.12)",
+            "&:hover": {
+              bgcolor: "#fff",
+            },
+          }}
+        >
+          {isFavorite ? (
+            <FavoriteRoundedIcon sx={{ color: "#E77FA5" }} />
+          ) : (
+            <FavoriteBorderRoundedIcon sx={{ color: "#A66D86" }} />
+          )}
+        </IconButton>
+      </Box>
 
-        {/* CARD CONTENT */}
-        <CardContent sx={{ p: 2.5 }}>
-          <Typography
-            sx={{
-              fontWeight: 800,
-              fontSize: "1.05rem",
-              color: "text.primary",
-              mb: 0.7,
-            }}
-          >
-            {breedName ?? "Lovely Cat"}
-          </Typography>
-
-          <Typography
-            variant="body2"
-            color="text.secondary"
-            sx={{ lineHeight: 1.8 }}
-          >
-            A little cuteness for your day 💗
-          </Typography>
-        </CardContent>
-      </Card>
-    </motion.div>
+      <Box sx={{ px: 0.5, pt: 1.25, pb: 0.5 }}>
+        <Typography
+          sx={{
+            fontWeight: 800,
+            fontSize: "0.98rem",
+            color: "text.primary",
+            lineHeight: 1.35,
+          }}
+        >
+          {breedName ?? "Lovely Cat"}
+        </Typography>
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{ mt: 0.35, lineHeight: 1.5 }}
+        >
+          A little cuteness for your day 💗
+        </Typography>
+      </Box>
+    </Box>
   );
 };
 

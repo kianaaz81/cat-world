@@ -1,19 +1,24 @@
+import { Box, Skeleton } from "@mui/material";
 
-import { Card, CardContent, Skeleton, Stack } from "@mui/material";
+const heights = [220, 280, 190, 320, 240, 260];
 
-const CatCardSkeleton = () => {
+interface Props {
+  index?: number;
+}
+
+const CatCardSkeleton = ({ index = 0 }: Props) => {
+  const height = heights[index % heights.length];
+
   return (
-    <Card>
-      <Skeleton variant="rectangular" height={200} />
-
-      <CardContent>
-        <Stack spacing={1}>
-          <Skeleton variant="text" width="60%" height={30} />
-          <Skeleton variant="text" width="90%" />
-          <Skeleton variant="text" width="40%" />
-        </Stack>
-      </CardContent>
-    </Card>
+    <Box>
+      <Skeleton
+        variant="rounded"
+        height={height}
+        sx={{ borderRadius: "16px", transform: "none" }}
+      />
+      <Skeleton variant="text" width="55%" height={28} sx={{ mt: 1.25 }} />
+      <Skeleton variant="text" width="80%" height={20} />
+    </Box>
   );
 };
 
